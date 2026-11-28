@@ -1,0 +1,11 @@
+{
+  "name": "chain-trust-escrow-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Educational freelance payment escrow smart contract",
+  "scripts": { "test": "hardhat test", "compile": "hardhat compile" },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.22.17"
+  }
+}
