@@ -1,42 +1,52 @@
-# CHAIN TRUST 🔗
-### Blockchain-Based Freelance Contract & Payment Escrow System
+# CHAIN TRUST — Freelance Escrow Demonstration
 
-CHAIN TRUST is a blockchain project concept designed to improve trust and transparency between clients and freelancers through smart-contract-based agreements and payment escrow.
+CHAIN TRUST explores how a smart contract can hold a client's payment until a freelance delivery is approved.
 
-## 🎯 Problem
-Freelance work can involve payment delays, disagreements about deliverables, and limited transparency around contract terms and payment status.
+## Runnable smart-contract implementation
 
-## 💡 Proposed Solution
-The project uses blockchain smart contracts to represent freelance agreements and manage escrow payments. A client can define project terms and deposit funds into an escrow contract. Funds are intended to be released when the agreed completion and approval conditions are met. The project description also includes dispute handling.
+This repository now includes an educational Solidity escrow contract and automated Hardhat tests.
 
-## ⚙️ Technologies & Network
-- Ethereum
-- Solidity smart contracts
-- MetaMask
-- Sepolia test network
+### Contract behaviour
+1. The client deploys the contract and deposits ETH.
+2. The client can approve and release the funds to the freelancer.
+3. If the deadline passes while funds remain locked, the client can reclaim the deposit.
+4. Contract state and emitted events record whether funds were released or refunded.
 
-## 🔄 Proposed Workflow
-1. A client creates a freelance project and specifies contract terms.
-2. The client deposits the agreed payment into the escrow smart contract.
-3. The freelancer completes the agreed work.
-4. The client reviews and approves the delivery.
-5. The contract releases the escrowed payment according to its programmed conditions.
+### Important scope and safety limitations
+- This is a minimal learning/demo contract, not a complete freelance marketplace.
+- It does not implement milestone payments, arbitration, dispute resolution, identity checks, or a frontend wallet connection.
+- The included tests run on Hardhat's local development network; this does not mean the contract has been deployed to Sepolia or audited.
+- **Do not deposit real funds.** Smart contracts can contain vulnerabilities. Obtain an independent professional audit before any real-world use.
 
-## 🌐 Project Demo
-[Open CHAIN TRUST](https://blockchain-freelance-4zk4.bolt.host)
+## Run locally
 
-## 🔐 Key Concepts
-- Smart-contract automation.
-- Transparent transaction records.
-- Escrow-based payment handling.
-- Decentralized application workflows.
+Requires Node.js 20 or newer.
 
-## 📌 Important Note
-This README describes the project's stated design and technology. Test the smart contract thoroughly on the test network and document the exact implemented functions, deployment details, and dispute-resolution behavior before presenting it as production-ready.
+```bash
+git clone https://github.com/aruthra03v30/Chain-Trust.git
+cd Chain-Trust
+npm install
+npm test
+```
 
-## 👩‍💻 Author
-**Aruthra V S**  
-[GitHub profile](https://github.com/aruthra03v30)
+Compile the contract:
 
----
-A blockchain project exploring how smart contracts can support transparent freelance agreements and escrow payments.
+```bash
+npm run compile
+```
+
+## Project structure
+- `contracts/FreelanceEscrow.sol` — escrow smart contract.
+- `test/FreelanceEscrow.test.js` — automated contract tests.
+- `hardhat.config.js` — local Hardhat configuration.
+- `.github/workflows/contract-tests.yml` — CI test workflow.
+- `ChainTrust.Slot No 16.pptx` — original project presentation.
+
+## Technologies
+Solidity, Ethereum Virtual Machine (EVM), Hardhat, JavaScript, Node.js.
+
+## Project demo concept
+[Open the existing project demo](https://blockchain-freelance-4zk4.bolt.host)
+
+## Author
+**Aruthra V S** · [GitHub profile](https://github.com/aruthra03v30)
