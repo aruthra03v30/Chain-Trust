@@ -1,0 +1,675 @@
+
+/* ==========================================
+   CHAIN TRUST - GLOBAL STYLES
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: 0.25s ease;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ==========================================
+   LOGIN PAGE
+========================================== */
+
+.login-theme {
+    background: linear-gradient(135deg, #e8e5ff, #fce8f2, #e0f4f1);
+    color: #292746;
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-container {
+    width: min(1100px, 92%);
+    margin: auto;
+    padding: 55px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+    flex: 1;
+}
+
+.auth-brand h1 {
+    color: #7563bd;
+    font-size: 35px;
+    margin-bottom: 35px;
+}
+
+.auth-brand h2 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.auth-brand > p {
+    max-width: 430px;
+    color: #69667c;
+    font-size: 17px;
+}
+
+.auth-features {
+    margin-top: 30px;
+}
+
+.auth-features p {
+    margin: 12px 0;
+    color: #625b8d;
+    font-weight: 600;
+}
+
+.auth-card {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 40px;
+    border-radius: 22px;
+    box-shadow: 0 15px 45px rgba(81, 65, 130, 0.12);
+    border: 1px solid white;
+}
+
+.auth-card h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.auth-card > p {
+    color: #777386;
+    margin-bottom: 25px;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-card label,
+.account-section label,
+.dashboard-section label {
+    font-weight: 600;
+    margin: 13px 0 7px;
+}
+
+.auth-card input,
+.account-section input,
+.account-section select,
+.dashboard-section input,
+.dashboard-section textarea,
+.dashboard-section select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #ddd9ec;
+    border-radius: 10px;
+    outline: none;
+    margin-bottom: 12px;
+    background: #fff;
+    color: #292746;
+}
+
+.auth-card input:focus,
+.account-section input:focus,
+.account-section select:focus,
+.dashboard-section input:focus,
+.dashboard-section textarea:focus {
+    border-color: #8d7bd1;
+    box-shadow: 0 0 0 3px rgba(141, 123, 209, 0.12);
+}
+
+.auth-card button,
+.account-section button {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 10px;
+    color: white;
+    background: #7966bf;
+    font-weight: 700;
+}
+
+.auth-card button:hover,
+.account-section button:hover {
+    background: #6250a5;
+    transform: translateY(-2px);
+}
+
+.auth-divider {
+    text-align: center;
+    margin: 25px 0 12px;
+    color: #888398;
+}
+
+.register-link {
+    display: block;
+    text-align: center;
+    padding: 13px;
+    border: 1px solid #a99ad9;
+    border-radius: 10px;
+    color: #7563bd;
+    font-weight: 700;
+}
+
+.register-link:hover {
+    background: #f1edff;
+}
+
+#notice,
+#project-message,
+#transaction-message {
+    margin-top: 12px;
+    color: #7563bd;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.login-theme footer {
+    text-align: center;
+    padding: 20px;
+    color: #777386;
+}
+
+/* ==========================================
+   REGISTRATION PAGE
+========================================== */
+
+.container {
+    width: min(600px, 92%);
+    margin: 55px auto;
+}
+
+.account-section {
+    background: white;
+    padding: 38px;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(81, 65, 130, 0.12);
+}
+
+.account-section h1 {
+    color: #7563bd;
+    margin-bottom: 10px;
+}
+
+.account-section > p {
+    color: #777386;
+    margin: 15px 0;
+}
+
+.account-section form {
+    display: flex;
+    flex-direction: column;
+}
+
+.account-section button {
+    margin-bottom: 10px;
+}
+
+.account-section a {
+    color: #7563bd;
+    font-weight: 700;
+}
+
+/* ==========================================
+   DASHBOARD COMMON STYLES
+========================================== */
+
+.dashboard-header {
+    padding: 17px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    font-size: 24px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.dashboard-header nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.dashboard-header nav a {
+    font-weight: 600;
+}
+
+.dashboard-header button {
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-weight: 700;
+}
+
+#menu-toggle {
+    display: none;
+    font-size: 23px;
+}
+
+.dashboard-container {
+    width: min(1150px, 92%);
+    margin: 35px auto;
+}
+
+.dashboard-welcome {
+    padding: 40px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+}
+
+.dashboard-welcome > p:first-child {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.dashboard-welcome h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.dashboard-welcome p {
+    overflow-wrap: anywhere;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.dashboard-card {
+    padding: 25px;
+    border-radius: 16px;
+}
+
+.dashboard-card h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.dashboard-card p {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.dashboard-section {
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.dashboard-section h2 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.dashboard-section form {
+    display: flex;
+    flex-direction: column;
+    max-width: 650px;
+}
+
+.dashboard-section textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.dashboard-section button {
+    padding: 12px 18px;
+    border-radius: 9px;
+    font-weight: 700;
+    margin: 8px 8px 8px 0;
+}
+
+.project-card {
+    padding: 22px;
+    border-radius: 14px;
+    margin-top: 18px;
+    overflow-wrap: anywhere;
+}
+
+.project-card h3 {
+    margin: 12px 0;
+}
+
+.project-card .budget {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.submission-files {
+    margin: 10px 0 16px 20px;
+}
+
+.submission-files button {
+    margin: 4px 0;
+}
+
+.work-submission-form {
+    margin-top: 20px;
+    max-width: 650px;
+}
+
+.work-submission-form input[type="file"] {
+    padding: 10px;
+}
+
+.submission-card textarea {
+    min-height: 80px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.muted {
+    opacity: 0.75;
+}
+
+.dashboard-container + footer,
+body:has(.dashboard-container) footer {
+    text-align: center;
+    padding: 22px;
+}
+
+/* ==========================================
+   CLIENT DASHBOARD - DARK THEME
+========================================== */
+
+.client-theme {
+    background: #141625;
+    color: #f4f1ff;
+}
+
+.client-theme .dashboard-header {
+    background: #1d2033;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+}
+
+.client-theme .brand {
+    color: #c5b5ff;
+}
+
+.client-theme .dashboard-header nav a {
+    color: #e2ddf5;
+}
+
+.client-theme .dashboard-header nav a:hover {
+    color: #c5b5ff;
+}
+
+.client-theme .dashboard-header button {
+    background: #8c7ad0;
+    color: white;
+}
+
+.client-theme .dashboard-header button:hover {
+    background: #a291e5;
+}
+
+.client-theme .dashboard-welcome {
+    background: linear-gradient(120deg, #292c49, #373052);
+}
+
+.client-theme .dashboard-welcome > p:first-child {
+    color: #c5b5ff;
+}
+
+.client-theme .dashboard-card,
+.client-theme .dashboard-section {
+    background: #202337;
+    border: 1px solid #343750;
+}
+
+.client-theme .dashboard-card p {
+    color: #c5b5ff;
+}
+
+.client-theme .dashboard-section input,
+.client-theme .dashboard-section textarea,
+.client-theme .dashboard-section select {
+    background: #171a2b;
+    color: white;
+    border-color: #454962;
+}
+
+.client-theme .dashboard-section button {
+    background: #8c7ad0;
+    color: white;
+}
+
+.client-theme .dashboard-section button:hover {
+    background: #a291e5;
+}
+
+.client-theme .project-card {
+    background: #292d44;
+    border: 1px solid #454962;
+}
+
+.client-theme .tag {
+    background: #443c69;
+    color: #d6caff;
+}
+
+.client-theme footer {
+    color: #aaa8bd;
+}
+
+/* ==========================================
+   FREELANCER DASHBOARD - LIGHT THEME
+========================================== */
+
+.freelancer-theme {
+    background: #f4f2fb;
+    color: #34304d;
+}
+
+.freelancer-theme .dashboard-header {
+    background: white;
+    box-shadow: 0 3px 15px rgba(65, 50, 110, 0.08);
+}
+
+.freelancer-theme .brand {
+    color: #7865ba;
+}
+
+.freelancer-theme .dashboard-header nav a {
+    color: #504a6a;
+}
+
+.freelancer-theme .dashboard-header nav a:hover {
+    color: #8b75ce;
+}
+
+.freelancer-theme .dashboard-header button {
+    background: #8b75ce;
+    color: white;
+}
+
+.freelancer-theme .dashboard-header button:hover {
+    background: #7059b2;
+}
+
+.freelancer-theme .dashboard-welcome {
+    background: linear-gradient(120deg, #e5dfff, #fbe5f1);
+}
+
+.freelancer-theme .dashboard-welcome > p:first-child {
+    color: #806abf;
+}
+
+.freelancer-theme .dashboard-card,
+.freelancer-theme .dashboard-section {
+    background: white;
+    border: 1px solid #e9e4f4;
+    box-shadow: 0 5px 18px rgba(65, 50, 110, 0.05);
+}
+
+.freelancer-theme .dashboard-card p {
+    color: #806abf;
+}
+
+.freelancer-theme .dashboard-section input,
+.freelancer-theme .dashboard-section textarea,
+.freelancer-theme .dashboard-section select {
+    background: #fcfbff;
+    color: #34304d;
+}
+
+.freelancer-theme .dashboard-section button {
+    background: #8b75ce;
+    color: white;
+}
+
+.freelancer-theme .dashboard-section button:hover {
+    background: #7059b2;
+}
+
+.freelancer-theme .project-card {
+    background: #faf8ff;
+    border: 1px solid #e4ddf5;
+}
+
+.freelancer-theme .tag {
+    background: #e9e2ff;
+    color: #7059b2;
+}
+
+.freelancer-theme footer {
+    color: #77718b;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 800px) {
+
+    .auth-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 35px 0;
+    }
+
+    .auth-brand {
+        text-align: center;
+    }
+
+    .auth-brand h1 {
+        margin-bottom: 15px;
+    }
+
+    .auth-brand h2 {
+        font-size: 32px;
+    }
+
+    .auth-brand > p {
+        margin: auto;
+    }
+
+    .dashboard-header {
+        flex-wrap: wrap;
+    }
+
+    #menu-toggle {
+        display: block;
+    }
+
+    .dashboard-header nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px 0;
+    }
+
+    .dashboard-header nav.active {
+        display: flex;
+    }
+
+    .dashboard-header nav a,
+    .dashboard-header nav button {
+        width: 100%;
+        text-align: center;
+        padding: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .auth-card,
+    .account-section {
+        padding: 25px 20px;
+    }
+
+    .auth-brand h2 {
+        font-size: 27px;
+    }
+
+    .dashboard-container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .dashboard-welcome {
+        padding: 25px 20px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 26px;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .dashboard-card {
+        padding: 20px;
+    }
+
+    .dashboard-section {
+        padding: 22px 17px;
+    }
+
+    .dashboard-section h2 {
+        font-size: 20px;
+    }
+}

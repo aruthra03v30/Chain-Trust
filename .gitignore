@@ -1,0 +1,22 @@
+.env
+.env.*
+!.env.example
+node_modules/
+artifacts/
+cache/
+# Python environment and generated files
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local backups
+backup/
+frontend-backup/
+
+# Local editor settings
+.vscode/
+
+# User uploaded documents
+backend/uploads/

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChainTrust | Arbiter Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="client-theme" data-page="arbiter">
+
+  <header class="dashboard-header">
+    <a href="arbiter-dashboard.html" class="brand">◆ ChainTrust</a>
+
+    <button id="menu-toggle" type="button" aria-label="Toggle navigation">
+      ☰
+    </button>
+
+    <nav id="dashboard-nav">
+      <a href="#overview">Dashboard</a>
+      <a href="#disputed-escrows">Disputed Escrows</a>
+      <button id="connect-arbiter-wallet" type="button">Connect Arbiter Wallet</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-container">
+
+    <section id="overview" class="dashboard-welcome">
+      <p>ARBITER WORKSPACE</p>
+      <h1>ChainTrust Dispute Resolution</h1>
+      <p>Review disputed Sepolia escrows and resolve them using the configured Arbiter wallet.</p>
+      <p id="arbiter-wallet-address">Wallet: Not connected</p>
+      <p id="arbiter-wallet-message" aria-live="polite"></p>
+      <p>Configured Arbiter: <code>0x4e7f116Afe02FcDdB044086bF19E3F0997c89704</code></p>
+    </section>
+
+    <section id="disputed-escrows" class="dashboard-section">
+      <h2>Disputed Escrows</h2>
+      <p>Release payment to the freelancer or refund the client. Actions require the configured Arbiter wallet on Sepolia.</p>
+
+      <button id="refresh-arbiter-disputes" type="button">Refresh Disputed Escrows</button>
+      <div id="arbiter-disputes" aria-live="polite">
+        <p>Loading disputed escrows...</p>
+      </div>
+
+      <p id="arbiter-transaction-message" aria-live="polite"></p>
+      <p id="arbiter-transaction-hash"></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 ChainTrust | Secure Freelance Escrow Platform</p>
+  </footer>
+
+  <script async src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+  <script src="app.js?v=arbiter-disputes-3"></script>
+
+</body>
+</html>

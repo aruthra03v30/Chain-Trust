@@ -1,0 +1,150 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChainTrust | Freelancer Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="freelancer-theme" data-page="freelancer">
+
+  <header class="dashboard-header">
+    <a href="freelancer-dashboard.html" class="brand">◆ ChainTrust</a>
+
+    <button id="menu-toggle" type="button" aria-label="Toggle navigation">
+      ☰
+    </button>
+
+    <nav id="dashboard-nav">
+      <a href="#overview">Dashboard</a>
+      <a href="#marketplace">Find Projects</a>
+      <a href="#my-work">My Work</a>
+      <a href="#blockchain-payment">Payments</a>
+      <button id="connect-freelancer-wallet" type="button">Connect Freelancer Wallet</button>
+      <button id="logout" type="button">Logout</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-container">
+
+    <!-- DASHBOARD OVERVIEW -->
+    <section id="overview" class="dashboard-welcome">
+      <p>FREELANCER WORKSPACE</p>
+      <h1>Welcome, Freelancer!</h1>
+      <p>
+        Discover opportunities, manage your work and receive secure
+        blockchain payments.
+      </p>
+      <p id="freelancer-wallet-address">Wallet: Not connected</p>
+        <p id="freelancer-wallet-message" aria-live="polite"></p>
+    </section>
+
+    <!-- DASHBOARD STATISTICS -->
+    <section class="dashboard-stats">
+
+      <article class="dashboard-card">
+        <h3>Available Projects</h3>
+        <p id="available-project-count">0</p>
+      </article>
+
+      <article class="dashboard-card">
+        <h3>My Applications</h3>
+        <p id="application-count">0</p>
+      </article>
+
+      <article class="dashboard-card">
+        <h3>Completed Projects</h3>
+        <p id="completed-project-count">0</p>
+      </article>
+
+    </section>
+
+    <!-- PROJECT MARKETPLACE -->
+    <section id="marketplace" class="dashboard-section">
+      <h2>Explore Projects</h2>
+      <p>Find projects posted by clients and apply for opportunities.</p>
+
+      <button id="refresh" type="button">Refresh Projects</button>
+
+      <div id="projects">
+        <p>Loading available projects...</p>
+      </div>
+    </section>
+
+    <!-- MY WORK -->
+    <section id="my-work" class="dashboard-section">
+      <h2>My Work</h2>
+
+      <div id="my-applications">
+        <p>Your project applications will appear here.</p>
+      </div>
+    </section>
+
+    <!-- BLOCKCHAIN PAYMENT STATUS -->
+    <section id="blockchain-payment" class="dashboard-section">
+
+      <h2>Blockchain Payment Status</h2>
+
+      <p>
+        Track your payments securely through Ethereum Sepolia.
+      </p>
+
+      <p id="escrow-status">
+        No active escrow displayed.
+      </p>
+      <div id="freelancer-escrows" aria-live="polite"></div>
+
+      <p id="transaction-hash"></p>
+
+      <!-- RAISE DISPUTE -->
+      <div class="dispute-section">
+
+        <h3>Raise a Dispute</h3>
+
+        <p>
+          If you have a disagreement regarding an escrow payment,
+          you can submit a dispute for review.
+        </p>
+
+        <label for="dispute-project-select">Project escrow</label>
+        <select id="dispute-project-select">
+          <option value="">Select a funded project escrow</option>
+        </select>
+
+        <label for="dispute-reason">Dispute Reason</label>
+
+        <textarea
+          id="dispute-reason"
+          rows="4"
+          placeholder="Explain the reason for raising this dispute..."
+        ></textarea>
+
+        <button type="button" id="raise-dispute">
+          Raise Dispute
+        </button>
+
+        <p id="transaction-message" aria-live="polite"></p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 ChainTrust | Secure Freelance Escrow Platform</p>
+  </footer>
+
+  <!-- ETHERS.JS -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+
+  <!-- APPLICATION JAVASCRIPT -->
+  <script src="app.js?v=project-escrow-1"></script>
+
+</body>
+</html>
+

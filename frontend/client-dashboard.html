@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChainTrust | Client Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="client-theme" data-page="client">
+
+  <header class="dashboard-header">
+    <a href="client-dashboard.html" class="brand">◆ ChainTrust</a>
+
+    <button id="menu-toggle" type="button" aria-label="Toggle navigation">
+      ☰
+    </button>
+
+    <nav id="dashboard-nav">
+      <a href="#overview">Dashboard</a>
+      <a href="#post-project">Post Project</a>
+      <a href="#marketplace">Marketplace</a>
+      <a href="#project-submissions">Project Submissions</a>
+      <button id="connect-client-wallet" type="button">Connect Client Wallet</button>
+      <button id="logout" type="button">Logout</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-container">
+
+    <section id="overview" class="dashboard-welcome">
+      <p>CLIENT WORKSPACE</p>
+      <h1>Welcome to ChainTrust</h1>
+      <p>Manage your freelance projects and secure payments with blockchain escrow.</p>
+      <p id="client-wallet-address">Wallet: Not connected</p>
+      <p id="client-wallet-message" aria-live="polite"></p>
+    </section>
+
+    <section class="dashboard-stats">
+      <article class="dashboard-card">
+        <h3>My Projects</h3>
+        <p id="client-project-count">0</p>
+      </article>
+
+      <article class="dashboard-card">
+        <h3>Active Projects</h3>
+        <p id="active-project-count">0</p>
+      </article>
+
+      <article class="dashboard-card">
+        <h3>Escrow Status</h3>
+        <p id="escrow-status">Not funded</p>
+      </article>
+    </section>
+
+    <section id="post-project" class="dashboard-section">
+      <h2>Post a New Project</h2>
+
+      <form id="project-form">
+
+        <label for="project-title">Project Title</label>
+        <input
+          id="project-title"
+          name="title"
+          type="text"
+          placeholder="Enter project title"
+          required
+        >
+
+        <label for="project-description">Project Description</label>
+        <textarea
+          id="project-description"
+          name="description"
+          placeholder="Describe your project"
+          required
+        ></textarea>
+
+        <label for="project-budget">Budget (INR)</label>
+        <input
+          id="project-budget"
+          name="budget"
+          type="number"
+          min="0.01"
+          step="0.01"
+          placeholder="Example: 50000"
+          required
+        >
+
+        <button type="submit">Publish Project</button>
+      </form>
+
+      <p id="project-message"></p>
+    </section>
+
+    <section id="marketplace" class="dashboard-section">
+      <h2>Project Marketplace</h2>
+
+      <button id="refresh" type="button">Refresh Projects</button>
+
+      <div id="projects">
+        <p>Loading projects...</p>
+      </div>
+    </section>
+
+    <section id="project-submissions" class="dashboard-section">
+      <h2>Project Submissions</h2>
+      <p>Review completed work from the freelancers assigned to your projects.</p>
+      <div id="client-submissions">
+        <p>Loading project submissions...</p>
+      </div>
+    </section>
+
+    <section class="dashboard-section">
+      <h2>Blockchain Escrow</h2>
+
+      <p>
+        Connect your MetaMask wallet on Ethereum Sepolia
+        to manage escrow payments.
+      </p>
+
+      <label for="fund-project-select">Accepted project to fund</label>
+      <select id="fund-project-select">
+        <option value="">Select an accepted project</option>
+      </select>
+
+      <label for="freelancer-address">Freelancer Wallet Address</label>
+      <input
+        id="freelancer-address"
+        type="text"
+        pattern="0x[a-fA-F0-9]{40}"
+        autocomplete="off"
+        placeholder="Enter or confirm the assigned freelancer's 0x address"
+      >
+
+      <label for="escrow-amount">Escrow Amount (ETH)</label>
+      <input
+        id="escrow-amount"
+        type="number"
+        min="0.000000000000000001"
+        step="0.000000000000000001"
+        inputmode="decimal"
+        autocomplete="off"
+        placeholder="Enter the ETH amount"
+        required
+      >
+
+      <label for="escrow-deadline-days">Escrow deadline (days)</label>
+      <input
+        id="escrow-deadline-days"
+        type="number"
+        min="1"
+        max="3650"
+        step="1"
+        value="30"
+      >
+
+      <button id="fund-escrow" type="button">Fund Escrow</button>
+      <p id="funding-message" aria-live="polite"></p>
+
+      <label for="approved-project-select">Approved project</label>
+      <select id="approved-project-select">
+        <option value="">Approve a project submission before releasing payment</option>
+      </select>
+
+      <button id="release-payment" type="button">
+        Release Payment
+      </button>
+
+      <label for="dispute-reason">Dispute Reason</label>
+      <textarea
+        id="dispute-reason"
+        placeholder="Enter the reason for raising a dispute"
+      ></textarea>
+
+      <button id="raise-dispute" type="button">
+        Raise Dispute
+      </button>
+
+      <p id="transaction-message"></p>
+      <p id="transaction-hash"></p>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 ChainTrust | Secure Freelance Escrow Platform</p>
+  </footer>
+
+  <!-- Ethers.js library -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+
+  <!-- ChainTrust application JavaScript -->
+  <script src="app.js?v=project-escrow-1"></script>
+
+</body>
+</html>
