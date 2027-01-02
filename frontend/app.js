@@ -1,7 +1,7 @@
 // CHAIN TRUST - MAIN APPLICATION
 // ==========================================
 
-const API = 'http://127.0.0.1:8000';
+const API = 'https://chaintrust-backend-xlt1.onrender.com';
 const SEPOLIA_CHAIN_ID = '0xaa36a7';
 const PRECONFIGURED_ARBITER_ADDRESS =
     '0x4e7f116Afe02FcDdB044086bF19E3F0997c89704';
